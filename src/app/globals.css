@@ -326,6 +326,12 @@ html.lenis, html.lenis body {
   font-size: 0.75rem !important;
   line-height: 1.65 !important;
   color: color-mix(in srgb, var(--foreground) 72%, transparent) !important;
+  overflow-wrap: break-word;
+}
+
+.markdown-body img {
+  max-width: 100% !important;
+  height: auto !important;
 }
 
 .markdown-body h1,
@@ -443,7 +449,11 @@ html.lenis, html.lenis body {
 }
 
 .markdown-body table {
-  width: 100% !important;
+  display: block;
+  width: max-content !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
   border-collapse: collapse !important;
   margin-top: 1.25rem !important;
   margin-bottom: 1.25rem !important;
@@ -489,6 +499,7 @@ html.lenis, html.lenis body {
   font-size: 0.9375rem;
   line-height: 1.8;
   color: color-mix(in srgb, var(--foreground) 78%, transparent);
+  overflow-wrap: break-word;
 }
 
 .article-body::after {

@@ -3,7 +3,8 @@
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
 import { ArrowLeft, Lock, X, Search, RotateCcw, GitBranch, Folder, ChevronDown, SlidersHorizontal, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState, useMemo, useRef } from "react";
+import { useEffect, useState, useMemo, useRef, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
 import { marked } from "marked";
 
@@ -18,6 +19,8 @@ import { EASE_OUT_EXPO } from "@/lib/animation-variants";
 import { cn } from "@/lib/utils";
 
 const smoothScrollEasing = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
+const emptySubscribe = () => () => {};
 
 const CASE_STUDIES: Record<string, { architecture: string; challenge: string; features: string[] }> = {
   "LeafSense Mobile": {
@@ -108,6 +111,7 @@ export function ProjectsPageClient() {
   const lenis = useLenis();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const prefersReducedMotion = useSafeReducedMotion();
+  const isMounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
   // Filters and search state
   const [searchQuery, setSearchQuery] = useState("");
@@ -414,7 +418,7 @@ export function ProjectsPageClient() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE_OUT_EXPO }}
-        className="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-14 md:py-20 lg:px-10"
+        className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14 md:px-8 md:py-20 lg:px-10"
       >
         {/* Navigation Header */}
         <PageHeader backHref="/" backLabel="Back to portfolio" rightLabel="Projects Explorer" />
@@ -423,7 +427,7 @@ export function ProjectsPageClient() {
         <SectionHeader eyebrow={sectionMeta.projects.eyebrow} title={sectionMeta.projects.title} />
 
         {/* 2-Column Dashboard Layout */}
-        <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* LEFT SIDEBAR: Controls Center */}
           <aside className="hidden lg:block lg:sticky lg:top-24 h-fit space-y-8 lg:border-r lg:border-border/10 lg:pr-8">
 
@@ -550,10 +554,10 @@ export function ProjectsPageClient() {
           </aside>
 
           {/* RIGHT COLUMN: Projects Explorer List */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Mobile Controls Row */}
-            <div className="flex lg:hidden gap-3 mb-2">
-              <div className="relative flex-1">
+            <div className="flex lg:hidden items-stretch gap-2.5 mb-2">
+              <div className="relative min-w-0 flex-1">
                 <Search className="absolute left-3.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/75 z-10" />
                 <input
                   type="text"
@@ -576,7 +580,7 @@ export function ProjectsPageClient() {
               <button
                 type="button"
                 onClick={() => setIsMobileFilterOpen(true)}
-                className="inline-flex items-center justify-center gap-2 chamfer-btn border border-border/45 bg-muted px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition duration-300 cursor-pointer"
+                className="inline-flex shrink-0 items-center justify-center gap-2 chamfer-btn border border-border/45 bg-muted px-3.5 sm:px-5 py-2.5 font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground transition duration-300 cursor-pointer whitespace-nowrap"
               >
                 <SlidersHorizontal className="size-3.5" />
                 Filters
@@ -589,7 +593,7 @@ export function ProjectsPageClient() {
             </div>
 
             {/* Stats and Layout switcher row */}
-            <div className="flex items-center justify-between border-b border-border/10 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/10 pb-3">
               <span className="font-mono text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest">
                 Showing {filteredProjects.length} of {projects.length} files
               </span>
@@ -606,8 +610,8 @@ export function ProjectsPageClient() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
                 className={cn(
-                  "grid gap-6 mt-8 items-stretch",
-                  viewMode === "grid" ? "sm:grid-cols-2 max-w-[780px]" : "grid-cols-1 max-w-[780px]"
+                  "grid grid-cols-1 gap-6 mt-8 items-stretch",
+                  viewMode === "grid" ? "sm:grid-cols-2 max-w-[780px]" : "max-w-[780px]"
                 )}
               >
                 {paginatedProjects.map((project, i) => (
@@ -620,7 +624,7 @@ export function ProjectsPageClient() {
                       delay: prefersReducedMotion ? 0 : i * 0.05,
                       ease: EASE_OUT_EXPO,
                     }}
-                    className="h-full"
+                    className="h-full min-w-0"
                   >
                     <ProjectCard project={project} onViewDetails={setSelectedProject} />
                   </motion.div>
@@ -630,44 +634,51 @@ export function ProjectsPageClient() {
 
             {/* Pagination Controls */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-2 mt-12 pt-6 border-t border-neutral-800/80 font-mono">
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-12 pt-6 border-t border-neutral-800/80 font-mono">
                 {/* Previous Button */}
                 <button
                   type="button"
                   disabled={currentPage === 1}
                   onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-                  className="flex size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                  className="flex size-9 sm:size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                   aria-label="Previous page"
                 >
                   <ChevronLeft className="size-4" />
                 </button>
 
+                {/* Compact page indicator on phones, numbered pagination on larger screens */}
+                <span className="sm:hidden min-w-[92px] text-center font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+                  Page {currentPage} / {totalPages}
+                </span>
+
                 {/* Page Numbers */}
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                  const isActive = currentPage === page;
-                  return (
-                    <button
-                      key={page}
-                      type="button"
-                      onClick={() => setCurrentPage(page)}
-                      className={cn(
-                        "flex size-8 items-center justify-center chamfer-btn border text-[10px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer",
-                        isActive
-                          ? "border-neutral-900 bg-neutral-900 text-white font-semibold dark:border-white dark:bg-white dark:text-black"
-                          : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
-                      )}
-                    >
-                      {page}
-                    </button>
-                  );
-                })}
+                <div className="hidden sm:flex items-center gap-2">
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+                    const isActive = currentPage === page;
+                    return (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => setCurrentPage(page)}
+                        className={cn(
+                          "flex size-8 items-center justify-center chamfer-btn border text-[10px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer",
+                          isActive
+                            ? "border-neutral-900 bg-neutral-900 text-white font-semibold dark:border-white dark:bg-white dark:text-black"
+                            : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
+                        )}
+                      >
+                        {page}
+                      </button>
+                    );
+                  })}
+                </div>
 
                 {/* Next Button */}
                 <button
                   type="button"
                   disabled={currentPage === totalPages}
                   onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-                  className="flex size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                  className="flex size-9 sm:size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                   aria-label="Next page"
                 >
                   <ChevronRight className="size-4" />
@@ -705,7 +716,7 @@ export function ProjectsPageClient() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-24 pt-8 border-t border-border/10 flex items-center justify-between w-full">
+        <footer className="mt-20 sm:mt-24 pt-8 border-t border-border/10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
@@ -720,6 +731,7 @@ export function ProjectsPageClient() {
       </motion.div>
 
       {/* Case Study Drawer */}
+      {isMounted ? createPortal(
       <AnimatePresence>
         {selectedProject && (
           <>
@@ -746,19 +758,19 @@ export function ProjectsPageClient() {
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-3">
-                <div>
+              <div className="flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-3">
+                <div className="min-w-0">
                   <span className="font-mono text-[9px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest block mb-0.5">
                     {selectedProject.category} Case Study
                   </span>
-                  <h2 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
+                  <h2 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white break-words">
                     {formatRepoName(selectedProject.name)}
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="flex size-7 items-center justify-center chamfer-btn border border-neutral-300 bg-neutral-100 hover:border-neutral-400 hover:text-black hover:bg-neutral-200 dark:border-neutral-800 dark:bg-[#121212] dark:hover:border-neutral-700 dark:hover:text-white transition-all duration-200 active:scale-95 text-neutral-600 dark:text-neutral-400 cursor-pointer"
+                  className="flex size-8 shrink-0 items-center justify-center chamfer-btn border border-neutral-300 bg-neutral-100 hover:border-neutral-400 hover:text-black hover:bg-neutral-200 dark:border-neutral-800 dark:bg-[#121212] dark:hover:border-neutral-700 dark:hover:text-white transition-all duration-200 active:scale-95 text-neutral-600 dark:text-neutral-400 cursor-pointer"
                   aria-label="Close details"
                 >
                   <X className="size-3.5" />
@@ -775,7 +787,7 @@ export function ProjectsPageClient() {
                   <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground">
                     Technologies Used
                   </h4>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] leading-relaxed text-muted-foreground/70">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] leading-relaxed text-muted-foreground/70 break-words">
                     {selectedProject.stack.join("  ·  ")}
                   </p>
                 </div>
@@ -861,9 +873,12 @@ export function ProjectsPageClient() {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      ) : null}
 
       {/* Mobile Filters Drawer */}
+      {isMounted ? createPortal(
       <AnimatePresence>
         {isMobileFilterOpen && (
           <>
@@ -890,8 +905,8 @@ export function ProjectsPageClient() {
               transition={{ type: "spring", damping: 30, stiffness: 300 }}
             >
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-border/10 pb-3 mb-4">
-                <div>
+              <div className="flex items-center justify-between gap-3 border-b border-border/10 pb-3 mb-4">
+                <div className="min-w-0">
                   <span className="font-mono text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest block mb-0.5">
                     Filters & Sort
                   </span>
@@ -902,7 +917,7 @@ export function ProjectsPageClient() {
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="flex size-7 items-center justify-center rounded-full border border-border/30 hover:border-foreground/30 hover:bg-foreground hover:text-background transition duration-300 text-muted-foreground cursor-pointer"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/30 hover:border-foreground/30 hover:bg-foreground hover:text-background transition duration-300 text-muted-foreground cursor-pointer"
                   aria-label="Close filters"
                 >
                   <X className="size-3.5" />
@@ -1022,7 +1037,9 @@ export function ProjectsPageClient() {
             </motion.div>
           </>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      ) : null}
 
       {/* Back to Top */}
       <ScrollToTop show={showBackToTop} onClick={handleScrollToTop} />

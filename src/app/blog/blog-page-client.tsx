@@ -108,7 +108,7 @@ export function BlogPageClient() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.8, ease: EASE_OUT_EXPO }}
-        className="mx-auto max-w-[1120px] px-6 py-12 sm:px-8 sm:py-14 md:py-20 lg:px-10"
+        className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14 md:px-8 md:py-20 lg:px-10"
       >
         {/* Navigation Header */}
         <PageHeader backHref="/" backLabel="Back to portfolio" rightLabel="Blog Hub" />
@@ -117,9 +117,9 @@ export function BlogPageClient() {
         <SectionHeader eyebrow={sectionMeta.blog.eyebrow} title={sectionMeta.blog.title} />
 
         {/* Controls Row (Search and Grid/List Switcher) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-8">
           {/* Search bar */}
-          <div className="relative max-w-sm w-full">
+          <div className="relative w-full min-w-0 sm:max-w-sm">
             <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-neutral-500 z-10" />
             <input
               type="text"
@@ -140,7 +140,9 @@ export function BlogPageClient() {
           </div>
 
           {/* Grid/List View Toggle */}
-          <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
+          <div className="self-end sm:self-auto">
+            <ViewToggle viewMode={viewMode} onViewModeChange={setViewMode} />
+          </div>
         </div>
 
         {/* Dynamic Layout Listing (Toggles columns layout dynamically) */}
@@ -151,8 +153,8 @@ export function BlogPageClient() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
             className={cn(
-              "grid gap-6 mt-8",
-              viewMode === "grid" ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" : "grid-cols-1 max-w-3xl mx-auto"
+              "grid grid-cols-1 gap-5 sm:gap-6 mt-8",
+              viewMode === "grid" ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" : "max-w-3xl mx-auto"
             )}
           >
             {paginatedPosts.map((post, i) => (
@@ -165,6 +167,7 @@ export function BlogPageClient() {
                   delay: prefersReducedMotion ? 0 : i * 0.05,
                   ease: EASE_OUT_EXPO,
                 }}
+                className="min-w-0"
               >
                 {viewMode === "grid" ? (
                   /* Grid Card View (Vertical) */
@@ -190,11 +193,11 @@ export function BlogPageClient() {
                       />
                       <div className="relative z-10 flex-1 min-w-0 space-y-1.5">
                         {/* Category, Date and Reading Time */}
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 chamfer-btn border border-neutral-200 bg-neutral-100 text-neutral-600 group-hover:border-neutral-300 group-hover:text-neutral-900 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:group-hover:border-neutral-700 dark:group-hover:text-white transition-colors duration-200">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                          <span className="font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 chamfer-btn border border-neutral-200 bg-neutral-100 text-neutral-600 group-hover:border-neutral-300 group-hover:text-neutral-900 dark:border-neutral-800 dark:bg-[#0a0a0a] dark:text-neutral-400 dark:group-hover:border-neutral-700 dark:group-hover:text-white transition-colors duration-200 shrink-0">
                             {post.category}
                           </span>
-                          <time className="text-[11px] font-mono text-neutral-500 tracking-tight">
+                          <time className="text-[11px] font-mono text-neutral-500 tracking-tight shrink-0">
                             {post.dateDisplay}
                           </time>
                           <span className="text-neutral-700 font-mono text-[11px]">·</span>
@@ -204,7 +207,7 @@ export function BlogPageClient() {
                         </div>
 
                         {/* Title */}
-                        <h3 className="text-[15px] sm:text-[15.5px] font-semibold text-neutral-900 dark:text-white tracking-tight line-clamp-1 group-hover:text-black dark:group-hover:text-white transition-colors">
+                        <h3 className="text-[15px] sm:text-[15.5px] font-semibold text-neutral-900 dark:text-white tracking-tight line-clamp-2 sm:line-clamp-1 group-hover:text-black dark:group-hover:text-white transition-colors">
                           {post.title}
                         </h3>
 
@@ -214,9 +217,9 @@ export function BlogPageClient() {
                         </p>
 
                         {/* Tags */}
-                        <div className="flex items-center gap-2 font-mono text-[9.5px] text-neutral-500 truncate pt-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9.5px] text-neutral-500 pt-1">
                           {post.tags.map((tag) => (
-                            <span key={tag} className="truncate">
+                            <span key={tag} className="max-w-full truncate">
                               #{tag.toLowerCase().replace(/[^a-z0-9]/g, "")}
                             </span>
                           ))}
@@ -237,44 +240,51 @@ export function BlogPageClient() {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 mt-12 pt-6 border-t border-neutral-800/80 font-mono">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-12 pt-6 border-t border-neutral-800/80 font-mono">
             {/* Previous Button */}
             <button
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              className="flex size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:hover:border-neutral-700 disabled:opacity-30 disabled:pointer-events-none dark:text-neutral-400 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="flex size-9 sm:size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:hover:border-neutral-700 disabled:opacity-30 disabled:pointer-events-none dark:text-neutral-400 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               aria-label="Previous page"
             >
               <ChevronLeft className="size-4" />
             </button>
 
+            {/* Compact page indicator on phones, numbered pagination on larger screens */}
+            <span className="sm:hidden min-w-[92px] text-center font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground tabular-nums">
+              Page {currentPage} / {totalPages}
+            </span>
+
             {/* Page Numbers */}
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-              const isActive = currentPage === page;
-              return (
-                <button
-                  key={page}
-                  type="button"
-                  onClick={() => setCurrentPage(page)}
-                  className={cn(
-                    "flex size-8 items-center justify-center chamfer-btn border text-[10px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer",
-                    isActive
-                      ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-black font-semibold"
-                      : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
-                  )}
-                >
-                  {page}
-                </button>
-              );
-            })}
+            <div className="hidden sm:flex items-center gap-2">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+                const isActive = currentPage === page;
+                return (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => setCurrentPage(page)}
+                    className={cn(
+                      "flex size-8 items-center justify-center chamfer-btn border text-[10px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer",
+                      isActive
+                        ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-black font-semibold"
+                        : "border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:text-neutral-400 dark:hover:border-neutral-700 dark:hover:text-white"
+                    )}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+            </div>
 
             {/* Next Button */}
             <button
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-              className="flex size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:hover:border-neutral-700 disabled:opacity-30 disabled:pointer-events-none dark:text-neutral-400 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="flex size-9 sm:size-8 items-center justify-center chamfer-btn border border-neutral-300 bg-white text-neutral-600 hover:border-neutral-400 hover:text-black hover:bg-neutral-100 dark:border-neutral-800 dark:bg-[#040404] dark:hover:border-neutral-700 disabled:opacity-30 disabled:pointer-events-none dark:text-neutral-400 dark:hover:text-white transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               aria-label="Next page"
             >
               <ChevronRight className="size-4" />
@@ -304,7 +314,7 @@ export function BlogPageClient() {
         )}
 
         {/* Footer Area with Back Link */}
-        <footer className="mt-24 pt-8 border-t border-border/10 flex items-center justify-between w-full">
+        <footer className="mt-20 sm:mt-24 pt-8 border-t border-border/10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors duration-300 group"

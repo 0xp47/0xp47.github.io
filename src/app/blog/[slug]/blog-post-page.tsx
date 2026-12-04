@@ -105,6 +105,18 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
 
       wrapper.appendChild(copyButton);
     });
+
+    // Keep wide tables inside the reading column on small screens.
+    const tables = article.querySelectorAll("table");
+    tables.forEach((table) => {
+      if (table.parentElement?.classList.contains("table-scroll-wrapper")) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-scroll-wrapper -mx-1 overflow-x-auto px-1";
+
+      table.parentNode?.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
   }, [post]);
 
   const handleCopyLink = async () => {
@@ -152,29 +164,30 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
 
       {/* Top Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 w-full border-b border-neutral-200 dark:border-neutral-800/80 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-[1100px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-14 max-w-[1100px] items-center justify-between gap-3 px-4 pr-12 sm:px-6 sm:pr-14 lg:px-8 md:pr-0">
           {/* Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            <Link href="/" className="hover:text-foreground transition-colors">
+          <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            <Link href="/" className="hover:text-foreground transition-colors shrink-0">
               0xp47
             </Link>
-            <span className="text-neutral-400 dark:text-neutral-600">/</span>
-            <Link href="/blog/" className="hover:text-foreground transition-colors">
+            <span className="text-neutral-400 dark:text-neutral-600 shrink-0">/</span>
+            <Link href="/blog/" className="hover:text-foreground transition-colors shrink-0">
               Blog
             </Link>
-            <span className="text-neutral-400 dark:text-neutral-600">/</span>
-            <span className="text-foreground/80 font-medium truncate max-w-[120px] sm:max-w-none">
+            <span className="hidden sm:inline text-neutral-400 dark:text-neutral-600 shrink-0">/</span>
+            <span className="hidden sm:inline text-foreground/80 font-medium truncate max-w-[120px] sm:max-w-none">
               {post.category}
             </span>
           </nav>
 
           {/* Actions: Share & Back to Blog */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={handleCopyLink}
               className="inline-flex items-center gap-1.5 chamfer-btn border border-neutral-300 bg-white text-neutral-700 hover:border-neutral-400 hover:text-black hover:bg-neutral-50 dark:border-neutral-800 dark:bg-[#040404] dark:text-neutral-300 dark:hover:border-neutral-700 dark:hover:text-white px-2.5 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               title="Copy article link"
+              aria-label="Copy article link"
             >
               {copied ? (
                 <>
@@ -184,7 +197,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
               ) : (
                 <>
                   <Share2 className="size-3" />
-                  <span>Share</span>
+                  <span className="hidden sm:inline">Share</span>
                 </>
               )}
             </button>
@@ -354,7 +367,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
               {nextPost ? (
                 <Link
                   href={`/blog/${nextPost.slug}`}
-                  className="group relative select-none p-[1px] transition-all duration-300 ease-out bg-neutral-300 hover:bg-neutral-400 dark:bg-neutral-800/60 dark:hover:bg-neutral-600/80 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.5)] text-right sm:text-right"
+                  className="group relative select-none p-[1px] transition-all duration-300 ease-out bg-neutral-300 hover:bg-neutral-400 dark:bg-neutral-800/60 dark:hover:bg-neutral-600/80 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.5)] text-left sm:text-right"
                   style={{
                     clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px))",
                   }}
@@ -365,7 +378,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
                       clipPath: "polygon(0 0, calc(100% - 11.5px) 0, 100% 11.5px, 100% 100%, 11.5px 100%, 0 calc(100% - 11.5px))",
                     }}
                   >
-                    <div className="flex items-center justify-end gap-1.5 font-mono text-[9px] font-bold uppercase tracking-widest text-neutral-500 mb-2">
+                    <div className="flex items-center justify-start sm:justify-end gap-1.5 font-mono text-[9px] font-bold uppercase tracking-widest text-neutral-500 mb-2">
                       <span>Next Article</span>
                       <ChevronRight className="size-3 transition-transform duration-300 group-hover:translate-x-1" />
                     </div>
