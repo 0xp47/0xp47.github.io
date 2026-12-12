@@ -298,7 +298,7 @@ async function fetchRepos() {
       repos.push({
         name: repo.name,
         category: category,
-        description: repo.description || "A project built by 0xp47.",
+        description: repo.description || "",
         stack: stack,
         github: repo.html_url,
         live: liveUrl,

@@ -89,8 +89,7 @@ export function CertificationsSection() {
             <span className="font-semibold text-neutral-900 dark:text-white">
               {certifications.length} verified credentials
             </span>{" "}
-            earned through Anthropic Education and Cisco Networking Academy,
-            registered on official credential registries — latest issued {lastIssued}.
+            completed through Anthropic Academy and Cisco Networking Academy, most recently in {lastIssued}.
           </p>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-[11px] self-start md:self-auto">

@@ -111,7 +111,7 @@ export function BlogPageClient() {
         className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 sm:py-14 md:px-8 md:py-20 lg:px-10"
       >
         {/* Navigation Header */}
-        <PageHeader backHref="/" backLabel="Back to portfolio" rightLabel="Blog Hub" />
+        <PageHeader backHref="/" backLabel="Back to portfolio" rightLabel="Writing" />
 
         {/* Section Header */}
         <SectionHeader eyebrow={sectionMeta.blog.eyebrow} title={sectionMeta.blog.title} />
@@ -302,7 +302,7 @@ export function BlogPageClient() {
             <Search className="size-6 text-neutral-500 mb-3" />
             <h3 className="text-sm font-semibold text-foreground">No articles found</h3>
             <p className="text-xs text-muted-foreground mt-1 max-w-xs leading-relaxed">
-              We couldn&apos;t find any blog posts matching your search query.
+              No posts matched your search.
             </p>
             <button
               onClick={() => setSearchQuery("")}

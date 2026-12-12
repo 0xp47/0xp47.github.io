@@ -12,13 +12,13 @@ interface SectionHeaderProps {
 }
 
 const sectionBadgesByIndex: Record<string, { tag: string; range: string }> = {
-  "01": { tag: "SECT", range: "01 — BIO" },
-  "02": { tag: "SECT", range: "02 — SERV" },
-  "03": { tag: "SECT", range: "03 — WORK" },
-  "04": { tag: "SECT", range: "04 — POST" },
-  "05": { tag: "SECT", range: "05 — HIST" },
-  "06": { tag: "SECT", range: "06 — CERT" },
-  "07": { tag: "SECT", range: "07 — SYNC" },
+  "01": { tag: "SECT", range: "01 / BIO" },
+  "02": { tag: "SECT", range: "02 / BUILD" },
+  "03": { tag: "SECT", range: "03 / WORK" },
+  "04": { tag: "SECT", range: "04 / POST" },
+  "05": { tag: "SECT", range: "05 / HIST" },
+  "06": { tag: "SECT", range: "06 / CERT" },
+  "07": { tag: "SECT", range: "07 / LINK" },
 };
 
 export function SectionHeader({ eyebrow, title, index }: SectionHeaderProps) {
@@ -27,7 +27,7 @@ export function SectionHeader({ eyebrow, title, index }: SectionHeaderProps) {
   const prefersReducedMotion = useSafeReducedMotion();
 
   const displayIndex = index || (eyebrow.toLowerCase().includes("project") ? "03" : "04");
-  const badge = sectionBadgesByIndex[displayIndex] || { tag: "SECT", range: `${displayIndex} — VIEW` };
+  const badge = sectionBadgesByIndex[displayIndex] || { tag: "SECT", range: `${displayIndex} / VIEW` };
 
   return (
     <div

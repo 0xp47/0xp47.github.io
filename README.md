@@ -50,22 +50,24 @@ src/
 │   ├── sections/
 │   │   ├── hero-section.tsx            # Landing header & tech marquee loop
 │   │   ├── about-section.tsx           # Bio highlights & animated counters
-│   │   ├── services-section.tsx        # Services carousel & offerings
+│   │   ├── interests-section.tsx       # Focus areas & development interests carousel
 │   │   ├── projects-section.tsx        # Project catalog with category filtering
 │   │   ├── blog-section.tsx            # Technical articles & blog cards
 │   │   ├── experience-section.tsx      # Chronological history timeline
-│   │   ├── certifications-section.tsx  # Cisco NetAcad & Credly verified badges
-│   │   └── contact-section.tsx         # CTAs & email/social links
+│   │   ├── certifications-section.tsx  # Anthropic & Cisco verified badges
+│   │   └── contact-section.tsx         # Direct email & social links
 │   ├── shared/
 │   │   ├── section.tsx                 # Shared viewport animate sections wrapper
 │   │   ├── project-card.tsx            # Interactive project preview cards
+│   │   ├── project-detail-drawer.tsx   # Slide-over project detail view
 │   │   ├── blog-card.tsx               # Blog post card component
 │   │   └── particles-background.tsx    # Shared background code particle canvas
 │   ├── portfolio.tsx                   # Main layout compositor
 │   └── providers.tsx                   # Tooltip & global context providers
 ├── lib/
 │   ├── portfolio-data.ts               # Local data model profiles & section meta
-│   ├── certifications.json             # Cached Cisco NetAcad / Credly badges
+│   ├── project-details.ts              # Curated project summaries & statuses
+│   ├── certifications.json             # Cached Anthropic & Cisco badges
 │   ├── projects.json                   # Cached GitHub repositories & stats
 │   └── utils.ts                        # Tailwind class mergers (clsx/tailwind-merge)
 ```

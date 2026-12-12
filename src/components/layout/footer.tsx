@@ -68,7 +68,7 @@ export function Footer() {
             {profile.name}
           </p>
           <p className="text-[11px] text-muted-foreground/60">
-            Full-Stack Engineer &amp; Entrepreneur — Maasin City, PH
+            {profile.title} · {profile.shortLocation}
           </p>
           <a
             href={`mailto:${profile.email}`}
@@ -95,7 +95,7 @@ export function Footer() {
 
       <div className="mt-10 flex flex-col gap-2 text-[10px] font-mono text-muted-foreground/35 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
-        <p>Built with Next.js — open source on GitHub</p>
+        <p>Built with Next.js · Source on GitHub</p>
       </div>
     </motion.footer>
   );

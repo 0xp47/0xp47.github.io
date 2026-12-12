@@ -23,7 +23,7 @@ interface SiteNavProps {
 
 const iconMap: Record<string, LucideIcon> = {
   "#about": User,
-  "#services": Layers,
+  "#interests": Layers,
   "#projects": FolderCode,
   "#blog": BookOpen,
   "#experience": Briefcase,
@@ -53,7 +53,7 @@ export function SiteNav({ activeSection, onNavItemClick }: SiteNavProps) {
             onNavItemClick("#");
           }}
           aria-label="0xp47 (Back to top)"
-          title="0xp47 — Back to top"
+          title="0xp47 · Back to top"
           className="font-mono text-sm font-bold text-neutral-700 hover:text-black dark:text-neutral-200 dark:hover:text-white transition-all duration-300 group-hover:-translate-y-0.5 tracking-[0.25em] [writing-mode:vertical-rl] rotate-180 cursor-pointer"
         >
           0xp47

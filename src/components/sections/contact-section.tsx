@@ -108,15 +108,11 @@ export function ContactSection() {
           </div>
         </motion.div>
 
-        {/* Right: big typographic email CTA */}
+        {/* Right: email address & quick actions */}
         <motion.div variants={cardVariants} className="flex flex-col items-start gap-3 md:items-end">
-          <div className="inline-flex items-center gap-2 px-3 py-1 chamfer-btn border border-foreground/30 bg-foreground/5 text-foreground font-mono text-[9px] font-semibold tracking-wider uppercase mb-1">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-foreground/40 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-foreground"></span>
-            </span>
-            Available for new projects
-          </div>
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-muted-foreground/70">
+            {profile.shortLocation}
+          </span>
 
           <a
             href={`mailto:${profile.email}`}

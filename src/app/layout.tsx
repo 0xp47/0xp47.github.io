@@ -19,35 +19,30 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jaypatrickcano.dev"),
   title: {
-    default: "Jay Patrick Cano (0xp47) - Full-Stack Engineer & Entrepreneur",
+    default: "Jay Patrick Cano (0xp47) | Software Developer",
     template: "%s | Jay Patrick Cano",
   },
   description:
-    "Building custom software, cross-platform mobile apps, and automated workflows.",
+    "Personal site of Jay Patrick Cano (0xp47), a software developer in the Philippines building web apps, mobile tools, and open-source projects.",
   keywords: [
     "Jay Patrick Cano",
     "0xp47",
     "0xp47 GitHub",
+    "Software Developer Philippines",
+    "Software Developer Maasin City",
     "LeafSense Mobile",
     "POS and Inventory System",
     "HireHub PH",
     "GroundZero Community",
     "CodeTriad Solutions",
-    "Software Engineer Philippines",
-    "Full‑Stack Engineer Maasin City",
-    "React Native Developer",
-    "FastAPI Developer",
-    "Next.js Developer",
-    "PHP developer Philippines",
-    "automation developer",
+    "React Native",
+    "Next.js",
+    "TypeScript",
+    "FastAPI",
+    "Open Source",
     "Anthropic Academy",
-    "Anthropic Certified",
-    "Claude Code",
-    "Model Context Protocol",
     "Cisco Networking Academy",
-    "NetAcad",
     "Credly 0xp47",
-    "Cisco Certified"
   ],
   authors: [{ name: "Jay Patrick Cano" }],
   creator: "Jay Patrick Cano",
@@ -66,9 +61,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Jay Patrick Cano (0xp47) - Full-Stack Engineer & Entrepreneur",
+    title: "Jay Patrick Cano (0xp47) | Software Developer",
     description:
-      "Building custom software, cross-platform mobile apps, and automated workflows.",
+      "Personal site of Jay Patrick Cano (0xp47), a software developer in the Philippines building web apps, mobile tools, and open-source projects.",
     url: "/",
     type: "website",
     locale: "en_US",
@@ -78,15 +73,15 @@ export const metadata: Metadata = {
         url: "/images/og-hero.png",
         width: 1200,
         height: 630,
-        alt: "Jay Patrick Cano (0xp47) - Full-Stack Engineer & Entrepreneur",
+        alt: "Jay Patrick Cano (0xp47) | Software Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jay Patrick Cano (0xp47) - Full-Stack Engineer & Entrepreneur",
+    title: "Jay Patrick Cano (0xp47) | Software Developer",
     description:
-      "Building custom software, cross-platform mobile apps, and automated workflows.",
+      "Personal site of Jay Patrick Cano (0xp47), a software developer in the Philippines building web apps, mobile tools, and open-source projects.",
     site: "@0xp47",
     creator: "@0xp47",
     images: [
@@ -94,7 +89,7 @@ export const metadata: Metadata = {
         url: "/images/og-hero.png",
         width: 1200,
         height: 630,
-        alt: "Jay Patrick Cano (0xp47) - Full-Stack Engineer & Entrepreneur",
+        alt: "Jay Patrick Cano (0xp47) | Software Developer",
       },
     ],
   },
@@ -119,7 +114,7 @@ const jsonLd = {
   "@type": "Person",
   "name": "Jay Patrick Cano",
   "alternateName": ["Pat", "0xp47"],
-  "jobTitle": "Full-Stack Engineer & Entrepreneur",
+  "jobTitle": "Software Developer",
   "url": "https://jaypatrickcano.dev",
   "image": "https://avatars.githubusercontent.com/u/76643867?v=4",
   "sameAs": [
@@ -130,7 +125,7 @@ const jsonLd = {
     "https://www.facebook.com/0xp47"
   ],
   "email": "hello@jaypatrickcano.dev",
-  "description": "Aspiring full-stack engineer building custom software, cross-platform mobile apps, and automated workflows while studying business and entrepreneurship.",
+  "description": "Software developer in Maasin City, Philippines building web apps, mobile utilities, open-source tools, and AI experiments while studying business and product building.",
   "hasCredential": certificationsData.map((c) => ({
     "@type": "EducationalOccupationalCredential",
     name: c.title,
@@ -149,7 +144,7 @@ const jsonLd = {
   },
   "hasOccupation": {
     "@type": "Occupation",
-    "name": "Full-Stack Engineer & Entrepreneur",
+    "name": "Software Developer",
     "occupationLocation": {
       "@type": "Country",
       "name": "Philippines"
@@ -173,8 +168,8 @@ const jsonLd = {
     }
   ],
   "knowsAbout": [
-    "Software Engineering",
-    "Full-Stack Development",
+    "Software Development",
+    "Web Applications",
     "Mobile Application Development",
     "Python",
     "FastAPI",
@@ -216,10 +211,10 @@ const jsonLd = {
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Jay Patrick Cano — Developer Portfolio",
-  "alternateName": "0xp47 Portfolio",
+  "name": "Jay Patrick Cano | Software Developer",
+  "alternateName": "0xp47",
   "url": "https://jaypatrickcano.dev",
-  "description": "Developer portfolio of Jay Patrick Cano (0xp47), a Full-Stack Engineer, entrepreneur, and open-source builder based in the Philippines.",
+  "description": "Personal site of Jay Patrick Cano (0xp47), a software developer based in the Philippines sharing projects, experiments, and writing.",
   "author": {
     "@type": "Person",
     "name": "Jay Patrick Cano"
@@ -236,9 +231,9 @@ const projectsJsonLd = {
       "@type": "SoftwareApplication",
       "position": 1,
       "name": "LeafSense Mobile",
-      "applicationCategory": "HealthApplication",
+      "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android, iOS",
-      "description": "Cross-platform AI-powered plant disease detection app using CNNs for real-time diagnostic classification, built with React Native and Python FastAPI.",
+      "description": "Mobile app that checks plant leaf photos for common crop diseases using a convolutional neural network and a FastAPI backend.",
       "author": { "@type": "Person", "name": "Jay Patrick Cano" }
     },
     {
@@ -247,16 +242,16 @@ const projectsJsonLd = {
       "name": "POS and Inventory System",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web (LAN)",
-      "description": "Local-first, multi-terminal LAN Point of Sale and inventory control suite optimized for hardware retail stores, built with Next.js, Prisma, and SQLite.",
+      "description": "Local-network checkout and inventory tracker designed for hardware and retail stores using Next.js, Prisma, and SQLite.",
       "author": { "@type": "Person", "name": "Jay Patrick Cano" }
     },
     {
       "@type": "SoftwareApplication",
       "position": 3,
       "name": "HireHub PH",
-      "applicationCategory": "BusinessApplication",
+      "applicationCategory": "WebApplication",
       "operatingSystem": "Web",
-      "description": "Full-stack job platform connecting local talent with recruiters in the Philippines, featuring applicant tracking and real-time chat.",
+      "description": "Job board web application built for the Philippines with role listings, applicant tracking, and direct messaging.",
       "author": { "@type": "Person", "name": "Jay Patrick Cano" }
     },
     {
@@ -265,7 +260,7 @@ const projectsJsonLd = {
       "name": "Sparse MoE LLM From Scratch",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, Windows, macOS",
-      "description": "Custom PyTorch implementation of a Sparse Mixture-of-Experts Large Language Model with SwiGLU activation, RMSNorm, and a ReAct agent.",
+      "description": "PyTorch implementation of a Sparse Mixture-of-Experts language model built from scratch to study modern transformer architecture.",
       "codeRepository": "https://github.com/0xp47/moe-llm-from-scratch",
       "author": { "@type": "Person", "name": "Jay Patrick Cano" }
     },
@@ -275,7 +270,7 @@ const projectsJsonLd = {
       "name": "Unified API Server",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Linux, Windows, macOS",
-      "description": "Auto-loading FastAPI service hub providing unified endpoints for Edge TTS, yt-dlp video downloads, and QR generation.",
+      "description": "FastAPI utility server that groups speech synthesis, media downloads, and QR code tools behind one local API.",
       "codeRepository": "https://github.com/0xp47/Unified-API-Server",
       "author": { "@type": "Person", "name": "Jay Patrick Cano" }
     }
@@ -291,39 +286,39 @@ const faqJsonLd = {
       "name": "Who is Jay Patrick Cano (0xp47)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jay Patrick Cano, known as 0xp47, is an aspiring Full-Stack Software Engineer and tech learner based in Maasin City, Southern Leyte, Philippines. He is the founder of GroundZero Community and co-founder of CodeTriad Solutions, continuously learning software engineering and business fundamentals."
+        "text": "Jay Patrick Cano, known online as 0xp47, is a software developer based in Maasin City, Southern Leyte, Philippines. He independently builds web apps, mobile tools, and open-source projects while studying business and product building."
       }
     },
     {
       "@type": "Question",
-      "name": "What services does Jay Patrick Cano offer?",
+      "name": "What kind of software does Jay Patrick Cano build?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jay Patrick Cano offers full-stack web application development (React, Next.js), cross-platform mobile app development (React Native, Expo), API and backend system design (Node.js, Python, FastAPI), business automation and workflow scripting, custom software development, and IT/tech consulting for startups."
+        "text": "He builds web applications with React, Next.js, and TypeScript, mobile apps with React Native and Expo, backend APIs and local-first databases, utility scripts, and machine learning experiments in Python and PyTorch."
       }
     },
     {
       "@type": "Question",
-      "name": "What projects has Jay Patrick Cano built?",
+      "name": "What notable projects has Jay Patrick Cano worked on?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Notable projects include LeafSense Mobile (AI plant disease detection app), POS and Inventory System (multi-terminal LAN retail suite), HireHub PH (job platform for the Philippines), Sparse MoE LLM From Scratch (custom PyTorch large language model), and Unified API Server (auto-loading FastAPI microservice hub)."
+        "text": "Projects include LeafSense Mobile (plant disease detection app), POS and Inventory System (local network retail checkout and stock tracker), HireHub PH (Philippine job board), Sparse MoE LLM From Scratch (PyTorch language model study), and Unified API Server (FastAPI utility hub)."
       }
     },
     {
       "@type": "Question",
-      "name": "Where is Jay Patrick Cano based?",
+      "name": "What is Jay Patrick Cano currently learning and working toward?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jay Patrick Cano is based in Maasin City, Southern Leyte, Philippines. He works remotely with local and international clients on freelance and collaborative software projects."
+        "text": "Alongside software development, he is studying business fundamentals and entrepreneurship with the long-term goal of creating independent technology products and ventures."
       }
     },
     {
       "@type": "Question",
-      "name": "How can I contact Jay Patrick Cano for a project?",
+      "name": "How can someone connect with Jay Patrick Cano?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can reach Jay Patrick Cano via email at hello@jaypatrickcano.dev, through his GitHub profile at github.com/0xp47, or via his LinkedIn at linkedin.com/in/0xp47. He is available for freelance projects, collaborations, and software partnerships."
+        "text": "You can reach Jay Patrick Cano by email at hello@jaypatrickcano.dev, follow his open-source projects on GitHub at github.com/0xp47, or connect on LinkedIn at linkedin.com/in/0xp47."
       }
     }
   ]

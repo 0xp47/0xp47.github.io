@@ -18,7 +18,7 @@ interface SectionProps {
 /** Maps an `id` to a stable editorial index (01, 02, ...) for the section headers. */
 const sectionIndexes: Record<string, string> = {
   about: "01",
-  services: "02",
+  interests: "02",
   projects: "03",
   blog: "04",
   experience: "05",
@@ -28,13 +28,13 @@ const sectionIndexes: Record<string, string> = {
 
 /** Editorial metadata badges on the left of each node (matching the design roadmap badges) */
 const sectionBadges: Record<string, { tag: string; range: string }> = {
-  about: { tag: "SECT", range: "01 — BIO" },
-  services: { tag: "SECT", range: "02 — SERV" },
-  projects: { tag: "SECT", range: "03 — WORK" },
-  blog: { tag: "SECT", range: "04 — POST" },
-  experience: { tag: "SECT", range: "05 — HIST" },
-  certifications: { tag: "SECT", range: "06 — CERT" },
-  contact: { tag: "SECT", range: "07 — SYNC" },
+  about: { tag: "SECT", range: "01 / BIO" },
+  interests: { tag: "SECT", range: "02 / BUILD" },
+  projects: { tag: "SECT", range: "03 / WORK" },
+  blog: { tag: "SECT", range: "04 / POST" },
+  experience: { tag: "SECT", range: "05 / HIST" },
+  certifications: { tag: "SECT", range: "06 / CERT" },
+  contact: { tag: "SECT", range: "07 / LINK" },
 };
 
 export function Section({ id, title, children, headerAction, headerMarginBottom }: SectionProps) {

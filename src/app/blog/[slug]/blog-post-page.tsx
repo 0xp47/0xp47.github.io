@@ -261,7 +261,7 @@ export function BlogPostPage({ post }: { post: BlogPost }) {
                     Jay Patrick Cano
                   </div>
                   <div className="font-mono text-[10px] text-neutral-500 uppercase tracking-wider">
-                    Full-Stack Engineer // 0xp47
+                    Software Developer // 0xp47
                   </div>
                 </div>
               </Link>

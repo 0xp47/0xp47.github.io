@@ -7,7 +7,7 @@ import { ArrowDown } from "lucide-react";
 import { useLenis } from "lenis/react";
 import { triggerSwarmRebuild } from "@/lib/swarm-rebuild";
 import { useIsSwarmActive } from "@/hooks/use-swarm-active";
-import { profile, skillGroups, heroDescription, heroAboutSegment, heroWorkSegment } from "@/lib/portfolio-data";
+import { profile, skillGroups, heroHeadline, heroDescription, heroAboutSegment, heroWorkSegment } from "@/lib/portfolio-data";
 import { EASE_OUT_EXPO } from "@/lib/animation-variants";
 import * as BrandIcons from "@/components/shared/brand-icons";
 import dynamic from "next/dynamic";
@@ -89,7 +89,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
         >
           <Image
             src="/images/me.png"
-            alt="Jay Patrick Cano (Pat) - Senior Full-Stack Engineer Portrait Cutout"
+            alt="Jay Patrick Cano portrait"
             fill
             priority
             unoptimized
@@ -174,7 +174,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                     }}
                     className="block will-change-transform"
                   >
-                    {"I'm Pat, a"}
+                    {heroHeadline.line1}
                   </motion.span>
                 </span>
                 <span className="block overflow-hidden pb-1">
@@ -192,7 +192,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                     }}
                     className="text-foreground block sm:whitespace-nowrap will-change-transform"
                   >
-                    Full-Stack Engineer
+                    {heroHeadline.line2}
                   </motion.span>
                 </span>
               </motion.h1>
@@ -337,7 +337,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
               >
                 <Image
                   src="/images/me.png"
-                  alt="Jay Patrick Cano (Pat) - Senior Full-Stack Engineer Portrait Mobile View"
+                  alt="Jay Patrick Cano portrait"
                   fill
                   priority
                   unoptimized
@@ -368,7 +368,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                 className="will-change-transform"
               >
                 <h3 className="font-mono text-[11px] font-bold tracking-[0.22em] text-foreground uppercase">
-                  ABOUT ME
+                  ABOUT
                 </h3>
                 <p className="mt-2.5 text-[13px] md:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                   {heroAboutSegment}
@@ -390,7 +390,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                       clipPath: "polygon(0 0, calc(100% - 7.5px) 0, 100% 7.5px, 100% 100%, 7.5px 100%, 0 calc(100% - 7.5px))",
                     }}
                   >
-                    <span>LEARN MORE</span>
+                    <span>READ MORE</span>
                     <BitmapChevron className="transition-transform duration-300 ease-in-out group-hover:rotate-45 group-hover:translate-x-0.5 size-2.5 text-neutral-500 group-hover:text-black dark:text-neutral-400 dark:group-hover:text-white" />
                   </span>
                 </a>
@@ -415,7 +415,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                 className="will-change-transform"
               >
                 <h3 className="font-mono text-[11px] font-bold tracking-[0.22em] text-foreground uppercase">
-                  MY WORK
+                  PROJECTS
                 </h3>
                 <p className="mt-2.5 text-[13px] md:text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                   {heroWorkSegment}
@@ -462,7 +462,7 @@ export function HeroSection({ onScrollToSection, isReady = true }: HeroSectionPr
                 className="will-change-transform"
               >
                 <h3 className="font-mono text-[11px] font-bold tracking-[0.22em] text-foreground uppercase mb-3.5">
-                  FOLLOW ME
+                  FIND ME
                 </h3>
                 <div className="flex items-center gap-2">
                   {[

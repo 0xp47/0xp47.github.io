@@ -1,12 +1,11 @@
 "use client";
 
 import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
-import { ArrowLeft, Lock, X, Search, RotateCcw, GitBranch, Folder, ChevronDown, SlidersHorizontal, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, X, Search, RotateCcw, Folder, ChevronDown, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, useMemo, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
-import { marked } from "marked";
 
 import { useSafeReducedMotion } from "@/hooks/use-safe-reduced-motion";
 import { projects, projectFilters, sectionMeta } from "@/lib/portfolio-data";
@@ -14,98 +13,14 @@ import { PageHeader } from "@/components/shared/page-header";
 import { SectionHeader } from "@/components/shared/section-header";
 import { ViewToggle } from "@/components/shared/view-toggle";
 import { ScrollToTop } from "@/components/shared/scroll-to-top";
-import { ProjectCard, VERCEL_METADATA_MAP, type Project } from "@/components/shared/project-card";
+import { ProjectCard, type Project } from "@/components/shared/project-card";
+import { ProjectDetailDrawer } from "@/components/shared/project-detail-drawer";
 import { EASE_OUT_EXPO } from "@/lib/animation-variants";
 import { cn } from "@/lib/utils";
 
 const smoothScrollEasing = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 
 const emptySubscribe = () => () => {};
-
-const CASE_STUDIES: Record<string, { architecture: string; challenge: string; features: string[] }> = {
-  "LeafSense Mobile": {
-    architecture: "Cross-platform React Native client with a Python FastAPI backend. The mobile app leverages Expo APIs for local photo capture and uploads images asynchronously to the backend REST API.",
-    challenge: "Optimizing machine learning inference speeds on mobile and handling low-network conditions for rural farmers.",
-    features: [
-      "Real-time diagnostic classification utilizing convolutional neural networks (CNNs)",
-      "Offline caching of diagnostic histories using SQLite local storage",
-      "Dynamic treatment and mitigation suggestions based on plant pathology databases"
-    ]
-  },
-  "POS and Inventory System": {
-    architecture: "Enterprise system designed to handle real-time inventory adjustments, invoice generations, and point-of-sale checkouts.",
-    challenge: "Handling concurrent transaction locks and maintaining absolute database consistency during inventory checkout rushes.",
-    features: [
-      "Automated stock level threshold warnings via email/SMS alerts",
-      "Real-time transaction history ledger logs and printable receipt generation",
-      "Granular user access management controls (Admin, Cashier, Manager)"
-    ]
-  },
-  "HireHub PH": {
-    architecture: "Full-stack job platform connecting local talent with recruiters in the Philippines.",
-    challenge: "Designing a fast resume parser and matching candidate skills with vacancy keywords efficiently.",
-    features: [
-      "Applicant tracking system with status stages (Applied, Interviewing, Hired)",
-      "Real-time chat socket communication between applicants and employers",
-      "Geographic job search filtering to locate nearby opportunities"
-    ]
-  },
-  "0xp47.github.io": {
-    architecture: "Premium portfolio site built with Next.js 16 (App Router) using a custom terminal simulator, smooth scroll templates, and automated repo data generation.",
-    challenge: "Maintaining complete static compiling (Next.js export) while keeping stats dynamically updated on push.",
-    features: [
-      "Custom terminal simulation intro loader with synchronized page reveal",
-      "Automated GitHub API fetch cron updating star counts, followers, and repositories on push",
-      "Generative Engine Optimized (GEO) schema markup structure"
-    ]
-  }
-};
-
-const customRenderer = {
-  code({ text, lang }: { text: string; lang?: string; escaped: boolean }) {
-    const language = lang || "code";
-    const escapedCode = String(text).replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    return `<div class="relative group/code my-4">
-      <pre data-lang="${language}" class="font-mono rounded-lg p-4 text-[10.5px] leading-relaxed overflow-x-auto max-h-[350px]"><code>${escapedCode}</code></pre>
-      <button 
-        type="button" 
-        class="absolute top-2.5 right-3 opacity-0 group-hover/code:opacity-100 transition-opacity bg-foreground/[0.04] hover:bg-foreground/[0.08] border border-border/15 rounded px-2.5 py-1 text-[8.5px] font-mono text-muted-foreground hover:text-foreground cursor-pointer copy-code-btn"
-      >
-        Copy
-      </button>
-    </div>`;
-  }
-};
-
-marked.use({ renderer: customRenderer as Partial<import('marked').Renderer> });
-
-function sanitizeHtml(html: string): string {
-  return html
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/\son\w+\s*=\s*(["']).*?\1/gi, '')
-    .replace(/\son\w+\s*=\s*[^\s>]+/gi, '')
-    .replace(/javascript\s*:/gi, 'void:');
-}
-
-function parseMarkdownToHtml(markdown: string): string {
-  if (!markdown) return "";
-  try {
-    const raw = marked.parse(markdown, { async: false }) as string;
-    return sanitizeHtml(raw);
-  } catch (e) {
-    console.error("Failed to parse markdown with marked:", e);
-    return markdown;
-  }
-}
-
-function formatRepoName(name: string): string {
-  if (!name) return "";
-  if (name.toLowerCase() === "0xp47") return "0xp47 (Profile)";
-  if (name.toLowerCase() === "0xp47.github.io") return "0xp47 Portfolio";
-  return name
-    .replace(/[-_]/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
-}
 
 export function ProjectsPageClient() {
   const lenis = useLenis();
@@ -124,7 +39,6 @@ export function ProjectsPageClient() {
   const [currentPage, setCurrentPage] = useState(1);
   const PROJECTS_PER_PAGE = 6;
 
-  const drawerRef = useRef<HTMLDivElement>(null);
   const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
   // Active filters count for mobile display
@@ -179,6 +93,8 @@ export function ProjectsPageClient() {
       result = result.filter(
         (p) =>
           p.name.toLowerCase().includes(query) ||
+          p.displayName.toLowerCase().includes(query) ||
+          p.status.toLowerCase().includes(query) ||
           p.description.toLowerCase().includes(query) ||
           p.stack.some((tech) => tech.toLowerCase().includes(query))
       );
@@ -320,96 +236,12 @@ export function ProjectsPageClient() {
     };
   }, [isMobileFilterOpen]);
 
-  // Drawer accessibility & key bindings
-  useEffect(() => {
-    if (!selectedProject) return;
-
-    const timer = setTimeout(() => {
-      if (drawerRef.current) {
-        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length > 0) {
-          focusable[0].focus();
-        }
-      }
-    }, 100);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSelectedProject(null);
-        return;
-      }
-      if (e.key === "Tab" && drawerRef.current) {
-        const focusable = drawerRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (e.shiftKey) {
-          if (document.activeElement === first) {
-            last.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === last) {
-            first.focus();
-            e.preventDefault();
-          }
-        }
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [selectedProject]);
-
-  // Code block copy click handler inside markdown drawer
-  useEffect(() => {
-    if (!selectedProject) return;
-
-    const handleCopyClick = async (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (target && target.classList.contains("copy-code-btn")) {
-        const pre = target.previousElementSibling as HTMLElement;
-        const codeElement = pre?.querySelector("code");
-        if (codeElement) {
-          const textToCopy = codeElement.innerText;
-          try {
-            await navigator.clipboard.writeText(textToCopy);
-            target.textContent = "Copied!";
-            target.classList.add("text-foreground font-bold");
-            setTimeout(() => {
-              target.textContent = "Copy";
-              target.classList.remove("text-foreground font-bold");
-            }, 2000);
-          } catch (err) {
-            console.error("Failed to copy code: ", err);
-          }
-        }
-      }
-    };
-
-    document.addEventListener("click", handleCopyClick);
-    return () => {
-      document.removeEventListener("click", handleCopyClick);
-    };
-  }, [selectedProject]);
-
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 400);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const caseStudy = selectedProject ? CASE_STUDIES[selectedProject.name] : null;
-  const projectMeta = selectedProject ? VERCEL_METADATA_MAP[selectedProject.name.toLowerCase()] : null;
-  const effectiveLive = projectMeta?.liveUrl || (selectedProject?.live && !selectedProject.live.includes("github.com") ? selectedProject.live : null);
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-background">
@@ -595,7 +427,7 @@ export function ProjectsPageClient() {
             {/* Stats and Layout switcher row */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/10 pb-3">
               <span className="font-mono text-[9px] font-bold text-muted-foreground/60 uppercase tracking-widest">
-                Showing {filteredProjects.length} of {projects.length} files
+                Showing {filteredProjects.length} of {projects.length} projects
               </span>
 
               {/* Grid/List Toggle Switcher */}
@@ -698,7 +530,7 @@ export function ProjectsPageClient() {
                 </div>
                 <h3 className="text-sm font-semibold text-foreground">No projects found</h3>
                 <p className="text-xs text-muted-foreground/80 mt-1 max-w-xs leading-relaxed">
-                  No files matched your active filters or search queries.
+                  No projects matched your active filters or search.
                 </p>
                 <button
                   onClick={() => {
@@ -730,152 +562,10 @@ export function ProjectsPageClient() {
         </footer>
       </motion.div>
 
-      {/* Case Study Drawer */}
-      {isMounted ? createPortal(
-      <AnimatePresence>
-        {selectedProject && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              className="fixed inset-0 z-[2147483648] bg-black/60 backdrop-blur-sm cursor-pointer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProject(null)}
-            />
-
-            {/* Slide-over Drawer */}
-            <motion.div
-              ref={drawerRef}
-              data-lenis-prevent
-              role="dialog"
-              aria-modal="true"
-              aria-label={selectedProject?.name ? `${selectedProject.name} details` : 'Project details'}
-              className="fixed inset-y-0 right-0 z-[2147483648] flex h-full w-full max-w-lg flex-col border-l border-neutral-200 bg-white/95 dark:border-neutral-800 dark:bg-[#0a0a0a]/95 px-4 py-3 shadow-2xl backdrop-blur-xl sm:px-8 sm:py-4"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            >
-              {/* Header */}
-              <div className="flex items-center justify-between gap-3 border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-3">
-                <div className="min-w-0">
-                  <span className="font-mono text-[9px] font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-widest block mb-0.5">
-                    {selectedProject.category} Case Study
-                  </span>
-                  <h2 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white break-words">
-                    {formatRepoName(selectedProject.name)}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="flex size-8 shrink-0 items-center justify-center chamfer-btn border border-neutral-300 bg-neutral-100 hover:border-neutral-400 hover:text-black hover:bg-neutral-200 dark:border-neutral-800 dark:bg-[#121212] dark:hover:border-neutral-700 dark:hover:text-white transition-all duration-200 active:scale-95 text-neutral-600 dark:text-neutral-400 cursor-pointer"
-                  aria-label="Close details"
-                >
-                  <X className="size-3.5" />
-                </button>
-              </div>
-
-              {/* Drawer Body Content */}
-              <div 
-                data-lenis-prevent
-                className="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar font-sans text-xs leading-relaxed text-muted-foreground/90"
-              >
-                {/* Tech Stack */}
-                <div className="space-y-2">
-                  <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground">
-                    Technologies Used
-                  </h4>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] leading-relaxed text-muted-foreground/70 break-words">
-                    {selectedProject.stack.join("  ·  ")}
-                  </p>
-                </div>
-
-                {/* Case Study Details or Readme */}
-                {caseStudy && (
-                  <div className="space-y-4 border-t border-border/10 pt-4">
-                    <div className="space-y-1.5">
-                      <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground">
-                        Architecture Design
-                      </h4>
-                      <p>{caseStudy.architecture}</p>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground">
-                        Core Challenges & Solutions
-                      </h4>
-                      <p>{caseStudy.challenge}</p>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground font-semibold">
-                        Key Features
-                      </h4>
-                      <ul className="list-disc pl-4 space-y-1">
-                        {caseStudy.features.map((feat) => (
-                          <li key={feat}>{feat}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                )}
-
-                {/* Readme details */}
-                {selectedProject.readme && (
-                  <div className="border-t border-border/10 pt-4 space-y-2">
-                    <h4 className="font-mono text-[10px] font-bold uppercase tracking-wider text-foreground mb-2">
-                      README.md
-                    </h4>
-                    <div 
-                      className="markdown-body text-xs prose-custom"
-                      dangerouslySetInnerHTML={{ __html: parseMarkdownToHtml(selectedProject.readme) }}
-                    />
-                  </div>
-                )}
-
-                {/* Private vs Public Info & Live Web Link */}
-                <div className="border-t border-border/10 pt-4 space-y-2.5 pb-4">
-                  {effectiveLive && (
-                    <a
-                      href={effectiveLive}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full rounded border border-neutral-900 bg-neutral-900 text-white hover:bg-neutral-800 dark:border-neutral-700 dark:bg-white dark:text-black dark:hover:bg-neutral-200 py-2 text-center font-mono text-[9px] font-bold uppercase tracking-widest transition duration-300 cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
-                    >
-                      <ExternalLink className="size-3" />
-                      Visit Live Website
-                    </a>
-                  )}
-                  {selectedProject.isPrivate ? (
-                    <div className="flex items-center gap-2 rounded-lg border border-border/15 bg-neutral-900/50 p-3 text-[11px] text-muted-foreground leading-relaxed">
-                      <Lock className="size-3.5 text-muted-foreground shrink-0" />
-                      <span>This project represents proprietary production software. Source code access is restricted under code safety protocols.</span>
-                    </div>
-                  ) : (
-                    <div className="flex items-center justify-between gap-4">
-                      {selectedProject.github && (
-                        <a
-                          href={selectedProject.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex-1 rounded border border-border/40 hover:border-foreground/35 bg-muted hover:bg-foreground hover:text-background py-1.5 text-center font-mono text-[9px] font-bold uppercase tracking-widest text-foreground transition duration-300 cursor-pointer flex items-center justify-center gap-1.5"
-                        >
-                          <GitBranch className="size-3" />
-                          View Source Code
-                        </a>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>,
-      document.body
-      ) : null}
+      <ProjectDetailDrawer
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
 
       {/* Mobile Filters Drawer */}
       {isMounted ? createPortal(
